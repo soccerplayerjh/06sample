@@ -9,24 +9,24 @@
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --green:#173F35;
-  --beige:#F3EBDD;
-  --sage:#A8B9A6;
+  --green:#8B1018;
+  --beige:#F8E7E8;
+  --sage:#D98C91;
   --white:#fff;
-  --text:#24332E;
-  --muted:#66756F;
-  --line:rgba(23,63,53,.14);
+  --text:#3F2023;
+  --muted:#806467;
+  --line:rgba(139,16,24,.14);
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:"Nanum Gothic",sans-serif;color:var(--text);background:#F8FAF8}
+body{margin:0;font-family:"Nanum Gothic",sans-serif;color:var(--text);background:#FFF9F9}
 a{text-decoration:none;color:inherit}
 .container{width:min(1240px,calc(100% - 40px));margin:auto}
-header{position:sticky;top:0;z-index:50;background:rgba(23,63,53,.96);color:white}
+header{position:sticky;top:0;z-index:50;background:rgba(139,16,24,.96);color:white}
 .nav{height:70px;display:flex;align-items:center;justify-content:space-between}
 .brand strong{display:block;font-size:19px}.brand span{font-size:10px;opacity:.7}
 nav{display:flex;gap:18px;font-size:12px;font-weight:800}
 nav a:hover{color:var(--beige)}
-.hero{padding:72px 0 58px;background:linear-gradient(135deg,var(--green),#285D4F);color:white}
+.hero{padding:72px 0 58px;background:linear-gradient(135deg,#6F0910,#B51F2A);color:white}
 .hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:30px;align-items:center}
 .hero h1{font-size:clamp(38px,5vw,62px);line-height:1.05;margin:0 0 18px}
 .hero p{line-height:1.9;color:rgba(255,255,255,.8)}
@@ -39,7 +39,7 @@ nav a:hover{color:var(--beige)}
 section{padding:58px 0}
 h2{color:var(--green);margin:0 0 8px;font-size:28px}
 .section-sub{color:var(--muted);font-size:12px;margin-bottom:24px}
-.card{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 12px 30px rgba(23,63,53,.08)}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 12px 30px rgba(139,16,24,.09)}
 .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .quick h3{color:var(--green)}
 .quick p,.guide p,.notice li{font-size:12px;line-height:1.75;color:var(--muted)}
@@ -60,7 +60,7 @@ h2{color:var(--green);margin:0 0 8px;font-size:28px}
 .bar-top{display:flex;justify-content:space-between;font-size:11px;font-weight:800;margin-bottom:7px}
 .bar{height:10px;background:var(--beige);border-radius:999px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--green);width:var(--v);border-radius:999px}
-.schedule{background:#F1F5F2}
+.schedule{background:#FFF1F2}
 .gantt-wrap{overflow-x:auto}
 .gantt{min-width:900px;display:grid;grid-template-columns:210px repeat(8,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .gantt div{min-height:48px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px;font-size:11px;position:relative}
