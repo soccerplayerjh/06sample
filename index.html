@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HD Project Collaboration Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#173F35;
+  --beige:#F3EBDD;
+  --sage:#A8B9A6;
+  --white:#fff;
+  --text:#24332E;
+  --muted:#66756F;
+  --line:rgba(23,63,53,.14);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Nanum Gothic",sans-serif;color:var(--text);background:#F8FAF8}
+a{text-decoration:none;color:inherit}
+.container{width:min(1240px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:50;background:rgba(23,63,53,.96);color:white}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between}
+.brand strong{display:block;font-size:19px}.brand span{font-size:10px;opacity:.7}
+nav{display:flex;gap:18px;font-size:12px;font-weight:800}
+nav a:hover{color:var(--beige)}
+.hero{padding:72px 0 58px;background:linear-gradient(135deg,var(--green),#285D4F);color:white}
+.hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(38px,5vw,62px);line-height:1.05;margin:0 0 18px}
+.hero p{line-height:1.9;color:rgba(255,255,255,.8)}
+.btn{display:inline-block;padding:12px 18px;border-radius:12px;font-weight:800;font-size:12px;margin-right:8px;transition:.25s}
+.btn:hover{transform:translateY(-2px)}
+.primary{background:var(--beige);color:var(--green)}
+.secondary{border:1px solid rgba(255,255,255,.3);color:white}
+.team{padding:24px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.1);border-radius:20px}
+.team .num{font-size:58px;color:var(--beige);font-weight:800}
+section{padding:58px 0}
+h2{color:var(--green);margin:0 0 8px;font-size:28px}
+.section-sub{color:var(--muted);font-size:12px;margin-bottom:24px}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 12px 30px rgba(23,63,53,.08)}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.quick h3{color:var(--green)}
+.quick p,.guide p,.notice li{font-size:12px;line-height:1.75;color:var(--muted)}
+.icon{width:42px;height:42px;border-radius:13px;background:var(--beige);display:grid;place-items:center;color:var(--green);font-weight:800}
+.file-area{background:var(--beige)}
+.file-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.guide{display:grid;gap:16px}
+.step{display:grid;grid-template-columns:40px 1fr;gap:12px}
+.step span{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:white;font-size:11px;font-weight:800}
+.folder{background:#F8F5EE;border:1px solid var(--line);border-radius:14px;padding:16px;word-break:break-all;font-size:12px}
+.progress-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:20px}
+.ring-wrap{display:grid;place-items:center;min-height:300px}
+.ring{width:200px;height:200px;border-radius:50%;display:grid;place-items:center;position:relative}
+.ring:after{content:"";position:absolute;width:140px;height:140px;border-radius:50%;background:white}
+.ring-content{position:relative;z-index:2;text-align:center}
+.ring-content strong{display:block;font-size:42px;color:var(--green)}
+.bars{display:grid;gap:18px}
+.bar-top{display:flex;justify-content:space-between;font-size:11px;font-weight:800;margin-bottom:7px}
+.bar{height:10px;background:var(--beige);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);width:var(--v);border-radius:999px}
+.schedule{background:#F1F5F2}
+.gantt-wrap{overflow-x:auto}
+.gantt{min-width:900px;display:grid;grid-template-columns:210px repeat(8,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.gantt div{min-height:48px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px;font-size:11px;position:relative}
+.gantt .head{background:var(--beige);font-weight:800;text-align:center;color:var(--green)}
+.gantt .task{font-weight:800;color:var(--green)}
+.gantt .active:after{content:"";position:absolute;left:6px;right:6px;top:13px;height:21px;border-radius:8px;background:var(--sage)}
+.gantt .done:after{background:var(--green)}
+.notices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.reveal{opacity:0;transform:translateY(20px);transition:.65s}
+.reveal.show{opacity:1;transform:none}
+footer{background:var(--green);color:rgba(255,255,255,.72);padding:30px 0;font-size:11px}
+.footer{display:flex;justify-content:space-between}
+@media(max-width:900px){
+  .hero-grid,.file-grid,.progress-grid,.quick,.notices{grid-template-columns:1fr}
+  nav{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="brand">
+      <strong>HD PROJECT DASHBOARD</strong>
+      <span>Shared Workspace · 30 Members</span>
+    </div>
+    <nav>
+      <a href="#links">Quick Links</a>
+      <a href="#files">Files</a>
+      <a href="#progress">Progress</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#guide">Team Guide</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <h1>HD Project<br>Collaboration Dashboard</h1>
+      <p>프로젝트 참여자 30명이 회의록, 공용 파일, 일정, 진행률을 한 화면에서 확인하고 협업할 수 있도록 구성한 GitHub 기반 프로젝트 대시보드입니다.</p>
+      <a class="btn primary" target="_blank" href="https://docs.google.com/document/d/1jWdQ-jVno0jmseKnzJdQ7OwRvXtp3YUsdsx5vKOTdHI/edit?usp=sharing">회의록 열기</a>
+      <a class="btn secondary" target="_blank" href="https://drive.google.com/drive/folders/1a1sIIchtB9inxF4-0BX4MLEe8VBxiao5?usp=sharing">공유 폴더 열기</a>
+    </div>
+    <div class="team">
+      <div class="num">30</div>
+      <strong>PROJECT MEMBERS</strong>
+      <p>모든 참여자는 동일한 회의록과 공유 폴더를 기준으로 프로젝트 정보를 관리합니다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="links">
+  <div class="container">
+    <h2>Quick Access</h2>
+    <div class="section-sub">프로젝트에서 가장 자주 사용하는 협업 경로</div>
+    <div class="quick">
+      <a class="card reveal" target="_blank" href="https://docs.google.com/document/d/1jWdQ-jVno0jmseKnzJdQ7OwRvXtp3YUsdsx5vKOTdHI/edit?usp=sharing">
+        <div class="icon">M</div>
+        <h3>Meeting Minutes</h3>
+        <p>공식 회의록입니다. 주요 의사결정, Action Item, 담당자와 완료 예정일을 관리합니다.</p>
+        <strong>Google Docs 열기 →</strong>
+      </a>
+      <a class="card reveal" target="_blank" href="https://drive.google.com/drive/folders/1a1sIIchtB9inxF4-0BX4MLEe8VBxiao5?usp=sharing">
+        <div class="icon">D</div>
+        <h3>Shared Drive</h3>
+        <p>설계자료, 이미지, 발표자료, 검토자료 등을 업로드하고 다운로드하는 프로젝트 공용 공간입니다.</p>
+        <strong>공유 폴더 열기 →</strong>
+      </a>
+      <div class="card reveal">
+        <div class="icon">S</div>
+        <h3>Project Status</h3>
+        <p>전체 진행률과 Workstream별 진행 상태, 프로젝트 일정을 확인합니다.</p>
+        <strong>Dashboard 확인 ↓</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="files" class="file-area">
+  <div class="container">
+    <h2>File Upload / Download Guide</h2>
+    <div class="section-sub">팀원 간 파일 공유는 아래 Google Drive 폴더를 공식 저장 위치로 사용합니다.</div>
+    <div class="file-grid">
+      <div class="card guide reveal">
+        <div class="step"><span>01</span><div><strong>공유 폴더 접속</strong><p>지정된 Google Drive 폴더를 열어 프로젝트 공용 파일을 확인합니다.</p></div></div>
+        <div class="step"><span>02</span><div><strong>파일 업로드</strong><p>Google Drive에서 새로 만들기 → 파일 업로드를 선택합니다.</p></div></div>
+        <div class="step"><span>03</span><div><strong>파일 다운로드</strong><p>필요한 파일을 선택한 후 우클릭 → 다운로드를 선택합니다.</p></div></div>
+        <div class="step"><span>04</span><div><strong>파일명 규칙</strong><p>예: YYYYMMDD_문서명_작성자_v01 형식으로 관리합니다.</p></div></div>
+      </div>
+      <div class="card reveal">
+        <h3>Official Project Folder</h3>
+        <div class="folder">https://drive.google.com/drive/folders/1a1sIIchtB9inxF4-0BX4MLEe8VBxiao5?usp=sharing</div>
+        <p style="font-size:12px;line-height:1.8;color:var(--muted)">GitHub Pages는 정적 웹페이지이므로 이 페이지 자체에 파일을 직접 저장하기보다 Google Drive를 공식 업로드/다운로드 경로로 사용하는 구조입니다.</p>
+        <a class="btn primary" style="background:var(--green);color:white" target="_blank" href="https://drive.google.com/drive/folders/1a1sIIchtB9inxF4-0BX4MLEe8VBxiao5?usp=sharing">공유 폴더로 이동</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="progress">
+  <div class="container">
+    <h2>Project Progress</h2>
+    <div class="section-sub">전체 프로젝트 진행률 및 Workstream별 진행 현황</div>
+    <div class="progress-grid">
+      <div class="card ring-wrap reveal">
+        <div class="ring" id="progressRing">
+          <div class="ring-content"><strong id="progressValue">62%</strong><span>Overall Progress</span></div>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="bars">
+          <div><div class="bar-top"><span>Planning</span><span>100%</span></div><div class="bar"><i style="--v:100%"></i></div></div>
+          <div><div class="bar-top"><span>Requirement & Design</span><span>80%</span></div><div class="bar"><i style="--v:80%"></i></div></div>
+          <div><div class="bar-top"><span>Implementation</span><span>55%</span></div><div class="bar"><i style="--v:55%"></i></div></div>
+          <div><div class="bar-top"><span>Validation</span><span>35%</span></div><div class="bar"><i style="--v:35%"></i></div></div>
+          <div><div class="bar-top"><span>Final Review</span><span>15%</span></div><div class="bar"><i style="--v:15%"></i></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="schedule" class="schedule">
+  <div class="container">
+    <h2>Project Gantt Chart</h2>
+    <div class="section-sub">아래 일정은 예시입니다. 실제 일정에 맞게 주차와 active 클래스를 수정하세요.</div>
+    <div class="card gantt-wrap reveal">
+      <div class="gantt">
+        <div class="head">Task</div><div class="head">W1</div><div class="head">W2</div><div class="head">W3</div><div class="head">W4</div><div class="head">W5</div><div class="head">W6</div><div class="head">W7</div><div class="head">W8</div>
+        <div class="task">Kick-off / Planning</div><div class="active done"></div><div class="active done"></div><div></div><div></div><div></div><div></div><div></div><div></div>
+        <div class="task">Requirement Review</div><div></div><div class="active done"></div><div class="active done"></div><div class="active"></div><div></div><div></div><div></div><div></div>
+        <div class="task">Design / Development</div><div></div><div></div><div class="active done"></div><div class="active"></div><div class="active"></div><div class="active"></div><div></div><div></div>
+        <div class="task">Test / Validation</div><div></div><div></div><div></div><div></div><div class="active"></div><div class="active"></div><div class="active"></div><div></div>
+        <div class="task">Final Review / Close</div><div></div><div></div><div></div><div></div><div></div><div></div><div class="active"></div><div class="active"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="guide">
+  <div class="container">
+    <h2>Team Collaboration Guide</h2>
+    <div class="section-sub">30명이 같은 기준으로 자료를 관리하기 위한 기본 규칙</div>
+    <div class="notices">
+      <div class="card reveal"><h3>Meeting</h3><ul><li>회의 후 결정사항 즉시 반영</li><li>Action Item은 담당자와 일정 명시</li><li>대표 회의록을 기준 문서로 사용</li></ul></div>
+      <div class="card reveal"><h3>File Management</h3><ul><li>공식 공유 폴더를 단일 저장소로 사용</li><li>최신본 여부 확인</li><li>날짜 / 문서명 / 버전을 파일명에 포함</li></ul></div>
+      <div class="card reveal"><h3>Dashboard</h3><ul><li>진행률 정기 업데이트</li><li>Gantt 변경 시 팀 공유</li><li>이슈 발생 시 Meeting Minutes와 연결</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer"><span>HD Project Collaboration Dashboard</span><span>GitHub Pages · Google Docs · Google Drive</span></div>
+</footer>
+
+<script>
+// =============================================================
+// JavaScript 수정 구역
+// 1) 스크롤 등장 효과
+// 2) 전체 진행률
+// 향후 Google Sheets / Supabase 등과 연결 가능
+// =============================================================
+
+// 카드 Scroll Reveal 효과
+const items = document.querySelectorAll(".reveal");
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add("show");
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
+items.forEach(el => observer.observe(el));
+
+// 프로젝트 전체 진행률 예시값
+const projectProgress = 62;
+document.getElementById("progressValue").textContent = projectProgress + "%";
+document.getElementById("progressRing").style.background =
+  `conic-gradient(var(--green) 0 ${projectProgress}%, var(--beige) ${projectProgress}% 100%)`;
+
+// 향후 확장 예시
+// - Google Sheets API → 진행률 자동 업데이트
+// - Supabase → Action Item / 이슈 데이터 저장
+// - 로그인 / 사용자 권한 관리
+// - JSON 기반 Gantt 일정 자동 생성
+</script>
+</body>
+</html>
